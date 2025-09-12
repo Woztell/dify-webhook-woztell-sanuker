@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: woztell
+name: woztell-webhook
+label:
+  en_US: WOZTELL Webhook
+  zh_Hans: WOZTELL Webhook
+description:
+  en_US: Through the WOZTELL Webhook, you can receive webhook messages from any WOZTELL Channel
+  zh_Hans: 通过 WOZTELL Webhook，您可以从任何 WOZTELL 频道接收 webhook 消息
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission:
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+plugins:
+  endpoints:
+    - group/woztell.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2025-09-10T15:54:10.354065+08:00
+privacy: PRIVACY.md
+verified: false

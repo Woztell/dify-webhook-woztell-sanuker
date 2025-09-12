@@ -1,0 +1,44 @@
+settings:
+  - name: path
+    type: text-input
+    required: false
+    default: woztell
+    label:
+      en_US: Webhook Path
+      zh_Hans: Webhook Path
+  - name: app
+    type: app-selector
+    scope: workflow
+    required: true
+    label:
+      en_US: App
+      zh_Hans: 应用
+    placeholder:
+      en_US: the app you want to use to answer WOZTELL messages
+      zh_Hans: 你想要用来回答 WOZTELL 消息的应用
+  - name: channel
+    type: text-input
+    required: false
+    label:
+      en_US: Channel ID
+      zh_Hans: Channel ID
+  - name: event_type
+    type: text-input
+    required: false
+    label:
+      en_US: Message Event Type
+      zh_Hans: Message Event Type
+    placeholder:
+      en_US: INBOUND
+      zh_Hans: INBOUND
+  - name: type
+    type: text-input
+    required: false
+    label:
+      en_US: Message Type
+      zh_Hans: Message Type
+    placeholder:
+      en_US: TEXT
+      zh_Hans: TEXT
+endpoints:
+  - endpoints/woztell.yaml

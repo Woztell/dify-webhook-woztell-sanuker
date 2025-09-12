@@ -1,0 +1,5 @@
+path: "/<path>"
+method: "POST"
+extra:
+  python:
+    source: "endpoints/woztell.py"

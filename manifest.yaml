@@ -8,8 +8,8 @@ label:
 description:
   en_US: Through the WOZTELL Webhook, you can receive webhook messages from any WOZTELL Channel
   zh_Hans: 通过 WOZTELL Webhook，您可以从任何 WOZTELL 频道接收 webhook 消息
-icon: icon.svg
-icon_dark: icon-dark.svg
+icon: icon.jpg
+icon_dark: icon-dark.jpg
 resource:
   memory: 268435456
   permission:
@@ -17,6 +17,9 @@ resource:
       enabled: true
     app:
       enabled: true
+    storage:
+      enabled: true
+      size: 102400
 plugins:
   endpoints:
     - group/woztell.yaml

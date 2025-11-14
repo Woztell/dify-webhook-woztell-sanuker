@@ -16,6 +16,20 @@ settings:
     placeholder:
       en_US: the app you want to use to answer WOZTELL messages
       zh_Hans: 你想要用来回答 WOZTELL 消息的应用
+  - name: app_type
+    type: select
+    required: true
+    default: workflow
+    label:
+      en_US: App Type
+      zh_Hans: 应用类型
+    options:
+      - value: chatflow
+        label:
+          en_US: Chatflow
+      - value: workflow
+        label:
+          en_US: Workflow
   - name: channel
     type: text-input
     required: false

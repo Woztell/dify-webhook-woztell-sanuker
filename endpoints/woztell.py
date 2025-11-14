@@ -1,3 +1,4 @@
+from binascii import hexlify
 import json
 import traceback
 from typing import Mapping
@@ -17,39 +18,62 @@ class WoztellEndpoint(Endpoint):
         message_type = settings.get("type")
 
         # filter eventType channel and message type
-        if (
-            event_type != None
-            and data.get("eventType") != str(event_type).upper().strip()
-        ):
+        if event_type and data.get("eventType") != str(event_type).upper().strip():
             return Response(status=200, response="ok")
 
-        if channel != None and data.get("channel") != str(channel).lower().strip():
+        if channel and data.get("channel") != str(channel).lower().strip():
             return Response(status=200, response="ok")
 
-        if (
-            message_type != None
-            and data.get("type") != str(message_type).upper().strip()
-        ):
+        if message_type and data.get("type") != str(message_type).upper().strip():
             return Response(status=200, response="ok")
 
         try:
-            response = self.session.app.workflow.invoke(
-                app_id=settings["app"]["app_id"],
-                inputs={"query": data.get("data").get("text"), **data},
-                response_mode="blocking",
-            )
+            app_type = settings.get("app_type")
+            if app_type == "workflow":
+                response = self.session.app.workflow.invoke(
+                    app_id=settings["app"]["app_id"],
+                    inputs={"query": data.get("data").get("text"), **data},
+                    response_mode="blocking",
+                )
+                result = response.get("end")
+                return Response(
+                    status=200,
+                    response=json.dumps(result),
+                    content_type="application/json",
+                )
 
-            result = response.get("end")
+            if app_type == "chatflow":
+                memberId = str(data.get("member"))
+                conversation_id = ""
+                if self.session.storage.exist(memberId):
+                    conversation_id = self.session.storage.get(memberId)
+
+                response = self.session.app.chat.invoke(
+                    app_id=settings["app"]["app_id"],
+                    query=data.get("data").get("text"),
+                    inputs={**data},
+                    response_mode="blocking",
+                    conversation_id=conversation_id,
+                )
+
+                conversation_id = response.get("conversation_id")
+                self.session.storage.set(memberId, conversation_id.encode("utf-8"))
+                result = response.get("answer")
+                return Response(
+                    status=200,
+                    response=json.dumps(result),
+                    content_type="application/json",
+                )
+
             return Response(
                 status=200,
-                response=json.dumps(result),
+                response=json.dumps("ok"),
                 content_type="application/json",
             )
         except Exception as e:
             err = traceback.format_exc()
             return Response(
                 status=200,
-                response="Error. Please try again later."
-                + str(err),
+                response="Error. Please try again later." + str(err),
                 content_type="text/plain",
             )
